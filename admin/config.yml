@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: sokennguyen/nskien.com
+  branch: main
+  auth_methods: [token]
+
+media_folder: src/img
+public_folder: /img
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    description: Blog posts, shown under /thoughts
+    folder: src/posts
+    extension: md
+    format: yaml-frontmatter
+    nested:
+      depth: 100
+      subfolders: false
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        picker_utc: true
+        default: "{{now}}"
+      - name: tags
+        label: Tags
+        widget: hidden
+        default: [post]
+      - name: cssFile
+        label: Page CSS file
+        widget: hidden
+      - name: body
+        label: Body
+        widget: richtext
+
+  - name: songs
+    label: Songs
+    label_singular: Song
+    description: Obsessed albums, shown under /tunes
+    folder: src/songs
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: artist
+        label: Artist
+        widget: string
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        picker_utc: true
+        default: "{{now}}"
+      - name: art
+        label: Cover art
+        widget: image
+        required: false
+        hint: Uploaded to src/img; the site shows it from /img.
+      - name: tags
+        label: Tags
+        widget: hidden
+        default: [songs]
+
+  - name: pages
+    label: Site
+    files:
+      - name: now
+        label: Now page
+        file: src/now/index.md
+        fields:
+          - name: layout
+            label: Layout
+            widget: hidden
+            default: layouts/post.njk
+          - name: templateClass
+            label: Template class
+            widget: hidden
+            default: tmpl-post
+          - name: body
+            label: Page content
+            widget: richtext
+      - name: metadata
+        label: Site metadata
+        file: src/_data/metadata.json
+        format: json
+        fields:
+          - name: title
+            label: Site title
+            widget: string
+          - name: url
+            label: Site URL
+            widget: string
+          - name: description
+            label: Site description
+            widget: text
+          - name: feed
+            label: Atom feed
+            widget: object
+            fields:
+              - name: subtitle
+                label: Subtitle
+                widget: string
+              - name: filename
+                label: Filename
+                widget: string
+              - name: path
+                label: Path
+                widget: string
+              - name: id
+                label: Feed ID
+                widget: string
+          - name: jsonfeed
+            label: JSON feed
+            widget: object
+            fields:
+              - name: path
+                label: Path
+                widget: string
+              - name: url
+                label: URL
+                widget: string
+          - name: author
+            label: Author
+            widget: object
+            fields:
+              - name: name
+                label: Name
+                widget: string
+              - name: email
+                label: Email
+                widget: string
+              - name: url
+                label: URL
+                widget: string

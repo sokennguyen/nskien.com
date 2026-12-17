@@ -1,0 +1,4 @@
+# The only variable of Sveltia CMS Additions. Generate it with `openssl rand -base64 32` and keep
+# it in a password manager or the secure notes file; don’t write the real value in this file or in
+# a `.dev.vars`, and never commit it.
+ADMIN_SECRET=

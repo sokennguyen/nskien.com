@@ -14,6 +14,16 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.setDataDeepMerge(true);
 
+  // Draft entries (the `draft` toggle in the CMS) stay editable in the CMS but
+  // are kept out of the built site: no page is written (permalink: false) and
+  // they are left out of every collection, so listings, tags, the sitemap and
+  // both feeds drop them. Turning the toggle off publishes the entry again.
+  eleventyConfig.addGlobalData("eleventyComputed", {
+    permalink: (data) => (data.draft === true ? false : data.permalink),
+    eleventyExcludeFromCollections: (data) =>
+      data.draft === true ? true : data.eleventyExcludeFromCollections,
+  });
+
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk");
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {

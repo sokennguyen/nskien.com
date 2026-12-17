@@ -1,10 +1,20 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
+# Simple workflow: every Save in the CMS commits straight to `main`, so Netlify
+# builds and deploys the change right away. (Do not enable editorial_workflow:
+# that opens pull request branches and delays publishing.)
+publish_mode: simple
+
 backend:
   name: github
   repo: sokennguyen/nskien.com
   branch: main
-  auth_methods: [token]
+  # Username + password sign-in via Sveltia CMS Additions (Cloudflare Worker,
+  # source in ../cms-additions-worker). The Worker holds the GitHub App
+  # connection and hands the CMS a short-lived repo token, so there is no GitHub
+  # token to paste here.
+  auth_type: additions
+  base_url: https://nskien-cms-additions.nsongkien.workers.dev
 
 media_folder: src/img
 public_folder: /img
@@ -23,6 +33,15 @@ collections:
     nested:
       depth: 100
       subfolders: false
+    table_columns:
+      - title
+      - date
+      - field: draft
+        label: Draft
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
     fields:
       - name: title
         label: Title
@@ -36,6 +55,11 @@ collections:
         type: date
         picker_utc: true
         default: "{{now}}"
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        hint: On keeps the post out of the published site. Turn it off to publish.
       - name: tags
         label: Tags
         widget: hidden
@@ -72,6 +96,11 @@ collections:
         widget: image
         required: false
         hint: Uploaded to src/img; the site shows it from /img.
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        hint: On keeps the song out of the published site. Turn it off to publish.
       - name: tags
         label: Tags
         widget: hidden

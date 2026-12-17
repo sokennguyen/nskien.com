@@ -18,4 +18,6 @@ npx wrangler deploy
 
 ## Login
 
-Open https://secretshit.nskien.com/ and sign in with a GitHub fine-grained token that has read/write access to `sokennguyen/nskien.com` (Contents: Read and write). The token is entered in the browser only and is not stored in this repo or served by the Worker.
+Open https://secretshit.nskien.com/ and sign in with the admin username and password created in the Sveltia CMS Additions setup wizard. The CMS uses the GitHub backend with `auth_type: additions` and `base_url` pointing at the Additions Worker (`../cms-additions-worker/`), which holds the GitHub App connection and hands the browser a short-lived token for `sokennguyen/nskien.com`. No GitHub token is pasted into the CMS anymore.
+
+`publish_mode: simple` is set in `src/config.yml`, so every Save commits straight to `main` and Netlify deploys it. Posts and Songs have a Draft toggle; `draft: true` entries are excluded from the built site by `.eleventy.js`.

@@ -3,3 +3,5 @@ dist/
 node_modules/
 package-lock.json
 cms-worker/.wrangler/
+contact-worker/.wrangler/
+contact-worker/.dev.vars

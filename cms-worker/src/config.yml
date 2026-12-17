@@ -71,41 +71,6 @@ collections:
         label: Body
         widget: richtext
 
-  - name: songs
-    label: Songs
-    label_singular: Song
-    description: Obsessed albums, shown under /tunes
-    folder: src/songs
-    extension: md
-    format: yaml-frontmatter
-    fields:
-      - name: title
-        label: Title
-        widget: string
-      - name: artist
-        label: Artist
-        widget: string
-      - name: date
-        label: Date
-        widget: datetime
-        type: date
-        picker_utc: true
-        default: "{{now}}"
-      - name: art
-        label: Cover art
-        widget: image
-        required: false
-        hint: Uploaded to src/img; the site shows it from /img.
-      - name: draft
-        label: Draft
-        widget: boolean
-        default: false
-        hint: On keeps the song out of the published site. Turn it off to publish.
-      - name: tags
-        label: Tags
-        widget: hidden
-        default: [songs]
-
   - name: pages
     label: Site
     files:

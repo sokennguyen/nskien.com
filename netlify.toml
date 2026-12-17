@@ -1,3 +1,45 @@
 [build]
   publish = "dist"
-  command = "npm run build"
+  # Eleventy doesn't clear its output folder and Netlify restores cached build
+  # files between deploys, so clean dist first: removed pages (the retired
+  # /songs and /tunes pages, and the old /admin the CMS moved off this site)
+  # would otherwise keep being served from the previous deploy.
+  command = "rm -rf dist && npm run build"
+
+# The old on-site song/album catalog (/tunes and /songs/*) is retired; its
+# content now lives at https://medias.nskien.com/music. Keep old links working.
+[[redirects]]
+  from = "/tunes"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tunes/"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tunes/*"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/songs"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/songs/"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/songs/*"
+  to = "https://medias.nskien.com/music"
+  status = 301
+  force = true

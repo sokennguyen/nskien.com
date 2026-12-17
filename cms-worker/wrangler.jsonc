@@ -1,0 +1,20 @@
+{
+  "name": "nskien-cms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "secretshit.nskien.com",
+      "custom_domain": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.html", "**/*.yml"],
+      "fallthrough": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-contact
+cssFile: contact.css
+description: Say hello to Kien. He reads and replies to every message.
+permalink: /contact/
+---
+<h1>contact me</h1>
+
+<p>I read and reply to every message myself, so say hello. Tell me what's on your mind — no formalities needed.</p>
+
+<form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+  <input type="hidden" name="subject" value="hello from nskien.com" data-remove-prefix>
+  <p class="hidden">
+    <label>Don't fill this out if you're human: <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label>
+  </p>
+  <p class="field">
+    <label for="name"><strong>name</strong></label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+  </p>
+  <p class="field">
+    <label for="email"><strong>email</strong></label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </p>
+  <p class="field">
+    <label for="website">website <span class="optional">(optional)</span></label>
+    <input id="website" name="website" type="url" autocomplete="url" placeholder="https://">
+  </p>
+  <p class="field">
+    <label for="city">city <span class="optional">(optional)</span></label>
+    <input id="city" name="city" type="text" autocomplete="address-level2">
+  </p>
+  <p class="field">
+    <label for="message"><strong>message</strong></label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+  </p>
+  <p class="field">
+    <button type="submit">send message</button>
+  </p>
+</form>

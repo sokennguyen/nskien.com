@@ -12,4 +12,4 @@ I [write](/thoughts) about things that ponder my head. Time, art, human minds, a
 
 I'm obsessed with these [songs](/tunes) and [movies](https://letterboxd.com/nskien/films/rated/5/by/rating/){data-goatcounter-click="Letterboxd link clicked"}.
 
-I love meeting new people, and replies to every mail, so say [hello](mailto:%20nsongkien@gmail.com)!
+I love meeting new people, and I reply to every message, so say [hello](/contact/)!

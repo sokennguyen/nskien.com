@@ -1,6 +1,9 @@
 ---
 layout: layouts/home.njk
 cssFile: 'home.css'
+portrait: /img/nice-small.jpg
+portraitFull: /img/nice.jpeg
+portraitCaption: the guy. (click for big)
 ---
 
 Hello and welcome! This is my little corner of the web.
@@ -10,10 +13,3 @@ I [write](/thoughts) about things that ponder my head. Time, art, human minds, a
 I'm obsessed with these [songs](/tunes) and [movies](https://letterboxd.com/nskien/films/rated/5/by/rating/){data-goatcounter-click="Letterboxd link clicked"}.
 
 I love meeting new people, and replies to every mail, so say [hello](mailto:%20nsongkien@gmail.com)!
-
-<div class="clickable-img">
-  <a href="/img/nice.jpeg">
-    <img src="/img/nice-small.jpg"></img>
-  </a>
-  <p>the guy. (click for big)</p>
-</div>

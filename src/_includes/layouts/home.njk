@@ -2,4 +2,11 @@
 layout: layouts/base.njk
 templateClass: tmpl-home
 ---
-{{ content | safe }}
+{{ content | safe }}{%- if portrait -%}
+<div class="clickable-img">
+  <a href="{{ (portraitFull or portrait) | mediaUrl }}">
+    <img src="{{ portrait | mediaUrl }}"></img>
+  </a>{%- if portraitCaption %}
+  <p>{{ portraitCaption }}</p>{%- endif %}
+</div>
+{% endif %}

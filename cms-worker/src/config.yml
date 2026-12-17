@@ -80,6 +80,35 @@ collections:
   - name: pages
     label: Site
     files:
+      - name: home
+        label: Home page
+        file: src/index.md
+        fields:
+          - name: layout
+            label: Layout
+            widget: hidden
+            default: layouts/home.njk
+          - name: cssFile
+            label: Page CSS file
+            widget: hidden
+            default: home.css
+          - name: portrait
+            label: Portrait image
+            widget: image
+            required: false
+            hint: Shown on the landing page. Uploads go to src/img.
+          - name: portraitFull
+            label: Portrait full-size image
+            widget: image
+            required: false
+            hint: Opened when the portrait is clicked. Uses the portrait image if left empty.
+          - name: portraitCaption
+            label: Portrait caption
+            widget: string
+            required: false
+          - name: body
+            label: Landing copy
+            widget: richtext
       - name: now
         label: Now page
         file: src/now/index.md

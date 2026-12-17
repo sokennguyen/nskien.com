@@ -25,6 +25,25 @@ module.exports = function (eleventyConfig) {
     return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("dd-LL-yyyy");
   });
 
+  // Resolve an image value from the CMS (a filename in src/img, or a path like
+  // /img/photo.jpg, img/photo.jpg, src/img/photo.jpg) to its public URL.
+  eleventyConfig.addFilter("mediaUrl", (value) => {
+    if (!value) {
+      return "";
+    }
+
+    const path = String(value);
+
+    if (/^(?:https?:)?\/\//.test(path) || path.startsWith("data:")) {
+      return path;
+    }
+
+    return `/img/${path
+      .replace(/^\/+/, "")
+      .replace(/^src\/img\//, "")
+      .replace(/^img\//, "")}`;
+  });
+
   // Get the first `n` elements of a collection.
   eleventyConfig.addFilter("head", (array, n) => {
     if (n < 0) {
